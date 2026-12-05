@@ -1,4 +1,6 @@
-// 账号：走 Cloudflare Worker（worker/sync.js）的服务端认证。
+// 账号：走 Pages Functions（functions/api/_core.js）的服务端认证，与页面同源 /api。
+// 早先这些接口在独立 Worker（worker/sync.js，workers.dev 域名），该域在国内被 DNS 投毒，
+// 手机端连不上，故迁到同源。下面的超时保护保留——弱网下仍可能挂起。
 // 本地只保存会话 { user, token }，**不再保存密码或密码哈希**。
 // 没登录也能用（游客态），进度存在本机，但不跨设备。
 

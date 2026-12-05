@@ -83,7 +83,7 @@ git add -A && git commit -m "说明这次改了什么"
 git push                     # 推上去，Cloudflare Pages 自动更新
 ```
 
-> 改了 `src/` 里的 JS/CSS 之后，记得同步把 `index.html` 里的三处 `?v=` 和 `window.__BUILD__` 改成同一个新版本号（当前 `20261026-14`），否则浏览器/CDN 会用缓存里的旧文件，看起来像"改动没生效"。版本号规则见 CHANGELOG 末尾。
+> 改了 `src/` 里的 JS/CSS 之后，记得同步把 `index.html` 里的三处 `?v=` 和 `window.__BUILD__` 改成同一个新版本号（当前 `20261206-01`），否则浏览器/CDN 会用缓存里的旧文件，看起来像"改动没生效"。版本号规则见 CHANGELOG 末尾。
 
 
 ## 架构说明
@@ -93,9 +93,11 @@ git push                     # 推上去，Cloudflare Pages 自动更新
 | 角色 | 本质上是什么 | 在本项目里负责 |
 |---|---|---|
 | Cloudflare Pages | 静态文件托管 + 全球 CDN | 把 `index.html`、`src/*.js`、`data/*.json` 送到浏览器 |
-| Cloudflare Worker | 无服务器函数（serverless） | `english-study-sync`，处理注册/登录/读写进度 |
+| Pages Functions | 挂在 Pages 上的无服务器函数 | `/api/*`，处理注册/登录/读写进度（**与页面同源**） |
 | Workers KV | 键值存储（Key-Value Store） | 存账号凭据、进度快照、会话令牌 |
 | 浏览器本地存储 | 本机缓存 | 进度的一份拷贝，断网也能继续用 |
+
+> 独立 Worker（`english-study-sync.workers.dev`）已停用，代码保留在 `worker/sync.js` 作为备用入口，逻辑与 `functions/api/_core.js` 共用同一份实现。
 
 ### Workers 是什么
 
@@ -145,35 +147,45 @@ Key-Value Store 的缩写，Cloudflare 的产品名叫 **Workers KV**。它只�
 
 ## 账号与同步
 
-**账号由 Cloudflare Worker 认证**，进度按账号存在云端，可跨设备同步。
+**账号由 Pages Functions（同源 `/api`）认证**，进度按账号存在云端，可跨设备同步。
 
 - **未登录（游客）**：可用，进度只存本机，已斩从 0 开始，不联网。
 - **登录后**：进度按账号存在 KV（`state:<用户名>`），多设备共享同一份。
 - **新注册账号**：从 0 开始，不继承任何其他账号的进度。
 - **旧版本进度**：改账号体系前存在全局键 `cet.study.v1`。**第一个登录的账号**会自动接收这份旧进度并删除旧键（`store.js` 的 `loadScope()`），之后其他账号都是干净的 0。
 
-### 服务端接口（`worker/sync.js`）
+### 服务端接口（`functions/api/_core.js`）
 
-| 方法 | 路径 | 说明 |
+对外路径统一带 `/api` 前缀，与页面同源；`_core.js` 内部再用 `apiPath()` 剥掉前缀分发。
+
+| 方法 | 对外路径 | 说明 |
 |---|---|---|
-| POST | `/auth/register` | `{username, password}` → `{token, user}` |
-| POST | `/auth/login` | `{username, password}` → `{token, user}` |
-| POST | `/auth/logout` | Bearer token，作废会话 |
-| POST | `/auth/password` | `{oldPassword, newPassword}` |
-| POST | `/auth/rename` | `{newUsername}`，连同进度一起改名 |
-| GET | `/state` | Bearer token，取该账号进度 |
-| PUT | `/state` | Bearer token，覆盖该账号进度 |
+| POST | `/api/auth/register` | `{username, password}` → `{token, user}` |
+| POST | `/api/auth/login` | `{username, password}` → `{token, user}` |
+| POST | `/api/auth/logout` | Bearer token，作废会话 |
+| POST | `/api/auth/password` | `{oldPassword, newPassword}` |
+| POST | `/api/auth/rename` | `{newUsername}`，连同进度一起改名 |
+| GET | `/api/me` | Bearer token，取 `{user, profile}` |
+| PUT | `/api/profile` | Bearer token，改昵称/头像色 |
+| GET | `/api/state` | Bearer token，取该账号进度 |
+| PUT | `/api/state` | Bearer token，覆盖该账号进度 |
 
-### 部署 Worker
+### 部署接口（Pages Functions）
 
-1. **建 KV**：Dashboard → **存储和数据库 → Workers KV** → Create namespace。本项目用 `english`。
-2. **建 Worker**：命名 `english-study-sync`，把 `worker/sync.js` **全文替换**进去，Deploy。
-3. **绑 KV**：该 Worker → 设置 → 绑定 → 添加 → KV 命名空间，**变量名称必须正好是 `STATE`**（大写，代码里写死的）。
-4. 地址填进 `index.html` 的 `window.__SYNC__.url`；置 `__SYNC__ = null` 则退回纯本地。
+Pages Functions 跟着仓库走，`git push` 即自动部署，**只有 KV 绑定需要手动做一次**：
+
+1. **建 KV**（若还没有）：Dashboard → **存储和数据库 → Workers KV** → Create namespace。本项目用 `english`。
+2. **绑 KV**：Dashboard → Workers & Pages → Pages 项目 `english` → **Settings → Functions → KV namespace bindings → Add binding**，**Variable name 必须正好是 `STATE`**（大写，代码里写死的），Value 选那个 `english` namespace。
+3. 保存后重新部署一次（push 或在 Deployments 里 Retry）。
+4. 验证：`curl https://english-7xa.pages.dev/api` 应返回 `{"service":"cet-study-sync","via":"pages-functions","ok":true}`。
+
+前端不再需要填服务地址：`window.__SYNC__.url = '/api'`；置为 `null` 则退回纯本地。
+
+> **为什么不放在独立 Worker 上**：`*.workers.dev` 在国内 DNS 层被投毒，三家公共 DNS 会返回三个互不相同的假 IP，手机端握手挂起 → 报「连接超时」。`pages.dev` 解析正常，所以把接口挂到同一域名下是根治办法。详细证据见 CHANGELOG 0.9.0。
 
 ### 几个必须知道的技术点
 
-- **CORS 不能省**：页面在 `xxx.pages.dev`、接口在 `xxx.workers.dev`，跨域；请求带 `Authorization` 头会触发 `OPTIONS` 预检。`worker/sync.js` 已返回完整 `access-control-*` 并放行 `OPTIONS`，少了这步同步会**静默失败**（看着像没同步，其实请求根本没发出去）。
+- **同源后不再需要 CORS**：接口挂在 `/api/*`，与页面同一域名，浏览器不发 `OPTIONS` 预检、也不校验 `access-control-*`。`_core.js` 仍保留完整 CORS 头，只为「备用 Worker 独立部署」时能继续工作。（历史：0.9.0 之前接口在 `xxx.workers.dev`，跨域 + `Authorization` 自定义头必然触发预检，当时缺 CORS 导致同步**静默失败**——看着像没同步，其实请求根本没发出去。）
 - **密码哈希是单次加盐 SHA-256**（不是 PBKDF2）：受 Workers 免费版 10ms CPU 限制，原因见上文「架构说明」。对背单词进度这类数据够用；要更强得换付费计划。
 - **同步是整体覆盖、后写赢**：别两台设备同时斩词。切设备前停 2 秒，等当前设备的 1.5s 防抖推送完成。
 - **localStorage 按域名隔离**：`localhost:8321` 和线上域名是两个独立存储；换域名时进度靠"登录 + 云端同步"搬运，不是自动带过去。

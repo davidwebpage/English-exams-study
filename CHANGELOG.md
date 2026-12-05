@@ -9,6 +9,64 @@
 
 ---
 
+## [0.9.0] — 2026-12-06
+
+接口从独立 Worker 搬到 Pages Functions，与页面同源。修的是「手机端登录一直报连接超时」——根因不在代码，在 `workers.dev` 这个域名。
+
+### 根因
+
+`*.workers.dev` 在国内 **DNS 层被投毒**。同一个域名用三家公共 DNS 解析，得到三个互不相同、且都不是 Cloudflare 的 IP：
+
+| DNS | 解析结果 | 归属 |
+|---|---|---|
+| 阿里 223.5.5.5 | `202.160.129.37` | Twitter 亚太（新加坡） |
+| 腾讯 119.29.29.29 | `199.59.149.210` | 非 Cloudflare |
+| 114.114.114.114 | `162.125.32.2` | Dropbox 网段 |
+| 对照：`english-7xa.pages.dev` | `172.66.46.248` / `172.66.45.8` | ✅ 真实 Cloudflare |
+
+真实记录只可能有一个，三家各给一个假 IP 是投毒的确定性特征，不是解析抖动。手机拿到假 IP 后 TCP 握手无人应答，请求挂起到 12 秒上限，被前端 `AbortController` 掐断，于是抛出「连接超时，请检查网络」。
+
+这也解释了为什么**页面能打开、只有登录挂掉**（`pages.dev` 解析干净），以及「之前能用」——投毒按域名批次下发，`workers.dev` 是 10 月底之后才进的名单，同时运营商 LocalDNS 可能还缓存着旧的真实记录。
+
+### 变更
+
+- **新增 `functions/api/_core.js`**：全部接口逻辑（注册/登录/登出/改密/改名/`/me`/`/profile`/`/state`），唯一一份实现。
+- **新增 `functions/api/[[path]].js`**：Pages Functions 入口，把 `/api/*` 交给 `_core.js`。`[[path]]` 同时匹配 `/api` 与 `/api/a/b`。
+- **`worker/sync.js` 缩为薄壳**：`import { handleApi }` 后直接透传，保留独立部署 Worker 的备用能力，避免两份实现漂移。
+- **`index.html`**：`__SYNC__.url` 从 `https://english-study-sync.davidrushgo.workers.dev/` 改为同源相对路径 `/api`；版本号 `20261026-14` → `20261206-01`。
+
+### 修复
+
+- 路径剥离统一由 `_core.js` 的 `apiPath()` 处理（`/api` → `/`，`/api/auth/login` → `/auth/login`），Pages 与 Worker 两种挂载点共用一套代码。
+- KV 未绑定时不再抛无信息的 500，返回「服务端未绑定 KV（Pages 项目设置里需要为 functions 添加 STATE 绑定）」，把部署漏项变成自解释错误。
+
+### 附带收益
+
+- **不再有跨域预检**：请求同源，`OPTIONS` 预检彻底消失，每次登录少一个 RTT。CORS 头仍保留，仅为 Worker 备用部署兼容。
+- **少一层 DNS 依赖**：只依赖 `pages.dev`，而这个域是通的。
+
+### 部署（一次性手动步骤）
+
+代码 push 后 Cloudflare Pages 会自动构建，但 **KV 绑定必须在控制台加一次**，否则接口全 500：
+
+1. Dashboard → Workers & Pages → 选 Pages 项目 `english`（域名 `english-7xa`）
+2. **Settings → Functions → KV namespace bindings → Add binding**
+3. **Variable name 必须正好是 `STATE`**（大写，代码写死），Value 选原先 Worker 用的那个 namespace（即 `english`）
+4. 保存后重新触发一次部署（或等下一次 push）
+
+KV 数据无需迁移：账号、进度、会话都在同一个 namespace 里，键名格式没变，老 token 继续有效。
+
+### 回滚
+
+把 `index.html` 的 `__SYNC__.url` 改回 `https://english-study-sync.davidrushgo.workers.dev/` 即可，Worker 侧代码由薄壳指向同一份 `_core.js`。
+
+### 验证
+
+- 本地 28 条断言全过：路径剥离、注册/重复注册/字段校验、登录/错密码/不存在、`/me` 鉴权与伪造 token、`/state` 读写回读、`/profile`、改密后新密码可登录、改名后进度跟随迁移、登出后 token 失效、未知路径 404、`OPTIONS` 204、KV 未绑定的 500 提示。
+- 线上：`https://english-7xa.pages.dev/api` 应返回 `{"service":"cet-study-sync","via":"pages-functions","ok":true}`。
+
+---
+
 ## [0.8.0] — 2026-10-26
 
 用户资料上云。昵称和头像色不再只存在本机，换设备登录也能带走。

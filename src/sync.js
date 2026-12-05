@@ -1,10 +1,11 @@
 // 多设备同步：只在**已登录**时启用。游客是纯本地，不联网。
-// 每次请求带 Bearer token，服务端据此判断是谁的进度（见 worker/sync.js）。
+// 接口现在是同源 `/api/state`（见 functions/api/_core.js），每次请求带 Bearer token，
+// 服务端据此判断是谁的进度。
 
 import { auth } from './auth.js';
 
-// 网络不通时 fetch 可能挂很久（尤其国内直连 *.workers.dev），
-// 而 boot() 里是 await initSync，所以必须自己兜一层超时，不能让它拖住首屏。
+// 弱网下 fetch 可能挂很久，而 boot() 里是 await initSync，
+// 所以必须自己兜一层超时，不能让它拖住首屏。
 function timed(ms) {
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), ms);

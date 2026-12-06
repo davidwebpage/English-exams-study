@@ -218,15 +218,18 @@ function createReader(article, snapshot, { showBack = true } = {}) {
     return store.status(id);
   }
 
-  const learnedBtn = el('button', 'btn', '已学习');
+  // 「已学习」做成复选框样式：方框空着=未标记，打勾=已标记，点击来回切换
+  const learnedBtn = el('button', 'learnchk');
+  learnedBtn.innerHTML =
+    `<span class="lc-tick"><svg viewBox="0 0 16 16" aria-hidden="true">` +
+    `<path d="M3.5 8.5l3 3 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>` +
+    `<span class="lc-label">已学习</span>`;
   const bilingualBtn = el('button', 'btn', '中英对照');
 
   function rebuildBar() {
     bar.innerHTML = '';
-    learnedBtn.textContent = learned ? '✓ 已学习 · 撤销' : '已学习';
-    learnedBtn.classList.toggle('primary', !learned);
-    learnedBtn.classList.toggle('done', learned);
-    learnedBtn.title = learned ? '再点一次撤销「已学习」标记' : '标记本篇为已学习';
+    learnedBtn.setAttribute('aria-checked', learned ? 'true' : 'false');
+    learnedBtn.title = learned ? '再点一次取消「已学习」标记' : '标记本篇为已学习';
     bilingualBtn.textContent = bilingual ? 'English' : '中英对照';
     bilingualBtn.classList.toggle('primary', bilingual);
     bilingualBtn.disabled = !hasTranslation;

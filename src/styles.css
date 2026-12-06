@@ -72,6 +72,33 @@ input:focus-visible, select:focus-visible, button:focus-visible {
 }
 .btn:hover { border-color: var(--accent); color: var(--accent); }
 .btn:active { transform: translateY(1px); }
+
+/* 阅读页「已学习」复选框：空框=未标记，点一下打勾，再点取消 */
+.learnchk {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 8px 13px; border-radius: 9px; border: 1px solid var(--line-2);
+  background: var(--panel); font-size: 14px; color: var(--ink-2);
+  transition: border-color .15s, color .15s, background .15s, transform .05s;
+}
+.learnchk:hover { border-color: var(--accent); color: var(--accent); }
+.learnchk:active { transform: translateY(1px); }
+.learnchk .lc-tick {
+  width: 17px; height: 17px; flex: none; box-sizing: border-box;
+  border: 1.5px solid #b4c0c5; border-radius: 4px; background: #fff;
+  display: inline-flex; align-items: center; justify-content: center;
+  transition: background .15s, border-color .15s;
+}
+.learnchk .lc-tick svg {
+  width: 11px; height: 11px; opacity: 0; color: #fff;
+  transition: opacity .12s;
+}
+.learnchk[aria-checked="true"] {
+  color: var(--accent); border-color: var(--accent); background: #f0fbf9;
+}
+.learnchk[aria-checked="true"] .lc-tick {
+  background: var(--accent); border-color: var(--accent);
+}
+.learnchk[aria-checked="true"] .lc-tick svg { opacity: 1; }
 .btn.primary { background: linear-gradient(180deg, #12988b, #0e846f); border-color: transparent; color: #fff; box-shadow: 0 1px 2px rgba(14, 132, 111, .35); }
 .btn.primary:hover { color: #fff; filter: brightness(1.05); }
 .btn.learning { background: var(--learning-bg); border-color: #e7cba6; color: var(--learning); }

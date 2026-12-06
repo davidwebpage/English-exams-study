@@ -2,6 +2,7 @@
 
 import { auth } from '../auth.js';
 import { store } from '../store.js';
+import { syncStatus } from '../sync.js';
 import { el, esc, icon } from '../ui.js';
 
 const AVATAR_COLORS = [
@@ -108,15 +109,29 @@ function profileCard() {
     joinedLine = `<div class="mjoined">加入于 ${d.getFullYear()}-${up(d.getMonth() + 1)}-${up(d.getDate())}</div>`;
   }
   const c = store.counts();
+  // 同步状态：之前失败是静默的，用户只能凭"感觉没同步"猜。现在明写出来。
+  const ss = syncStatus();
+  const hm = (t) => { const d = new Date(t); return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; };
+  let syncLine = '';
+  if (ss.state === 'ok') {
+    syncLine = `<div class="msync ok">☁ 云端已同步${ss.at ? ` · ${hm(ss.at)}` : ''}</div>`;
+  } else if (ss.state === 'pulling') {
+    syncLine = `<div class="msync">正在读取云端进度…</div>`;
+  } else if (ss.state === 'auth' || ss.state === 'fail') {
+    syncLine = `<div class="msync bad">⚠ ${esc(ss.message)}<button class="msync-retry" id="m-sync-retry">重试</button></div>`;
+  }
   panel.innerHTML = `
     <div class="mavatar" style="background:${ac.grad}">${esc(displayName()[0].toUpperCase())}</div>
     <div class="mname">${esc(displayName())}</div>
     ${joinedLine}
+    ${syncLine}
     <div class="mstats">
       <div><b>${c.mastered}</b><span>已斩单词</span></div>
       <div><b>${store.streak()}</b><span>连续天数</span></div>
       <div><b>${Math.round((c.mastered / c.total) * 100)}%</b><span>掌握进度</span></div>
     </div>`;
+  const retry = panel.querySelector('#m-sync-retry');
+  if (retry) retry.addEventListener('click', () => location.reload());
   return panel;
 }
 

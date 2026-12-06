@@ -364,6 +364,20 @@ input:focus-visible, select:focus-visible, button:focus-visible {
 }
 .mname { font-size: 19px; font-weight: 750; }
 .mjoined { color: var(--ink-2); font-size: 12.5px; }
+/* 同步状态行：成功低调、失败醒目并带重试 */
+.msync {
+  margin-top: 10px; font-size: 12.5px; color: var(--ink-2);
+  display: flex; align-items: center; gap: 8px; justify-content: center;
+}
+.msync.ok { color: var(--accent); }
+.msync.bad {
+  color: #b42318; background: #fef3f2; border: 1px solid #fecdca;
+  border-radius: 8px; padding: 6px 10px;
+}
+.msync-retry {
+  font: inherit; color: #b42318; background: #fff; border: 1px solid #fecdca;
+  border-radius: 6px; padding: 2px 8px; cursor: pointer;
+}
 .mstats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 20px 0 2px; }
 .mstats div { background: #f6f8f9; border: 1px solid var(--line); border-radius: 10px; padding: 12px 6px; }
 .mstats b { display: block; font-size: 22px; color: var(--accent); }

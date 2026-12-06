@@ -344,6 +344,33 @@ input:focus-visible, select:focus-visible, button:focus-visible {
 .listen-controls .btn { padding: 9px 16px; }
 .rate-ctl { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink-2); flex: 1; min-width: 200px; }
 .rate-ctl input { flex: 1; accent-color: var(--accent); }
+
+/* 生词比例「区间」滑块：一条轨道、两个把手，可分别拖下限和上限 */
+.drange { position: relative; width: 176px; height: 30px; flex: none; }
+.dr-track { position: absolute; left: 0; right: 0; top: 13px; height: 4px; border-radius: 2px; background: #e3e9ec; }
+.dr-fill { position: absolute; top: 0; height: 4px; border-radius: 2px; background: var(--accent); }
+.drange input[type=range] {
+  position: absolute; left: 0; top: 0; width: 100%; height: 30px; margin: 0;
+  flex: none; background: transparent; pointer-events: none;
+  -webkit-appearance: none; appearance: none;
+}
+.drange input[type=range]::-webkit-slider-runnable-track {
+  height: 30px; background: transparent; border: none;
+}
+.drange input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none; pointer-events: auto; box-sizing: border-box;
+  width: 16px; height: 16px; margin-top: 7px; border-radius: 50%;
+  background: #fff; border: 2px solid var(--accent);
+  box-shadow: 0 1px 3px rgba(16, 24, 32, .18); cursor: pointer;
+}
+.drange input[type=range]::-moz-range-track {
+  height: 30px; background: transparent; border: none;
+}
+.drange input[type=range]::-moz-range-thumb {
+  pointer-events: auto; box-sizing: border-box;
+  width: 16px; height: 16px; border-radius: 50%;
+  background: #fff; border: 2px solid var(--accent); cursor: pointer;
+}
 .progressbar { height: 6px; border-radius: 999px; background: #edf0f3; overflow: hidden; margin-top: 12px; }
 .progressbar i { display: block; height: 100%; background: var(--accent); transition: width .25s ease; }
 .sentence { margin-bottom: 12px; line-height: 2; font-size: 17px; border-radius: 8px; padding: 4px 8px; transition: background .2s; }

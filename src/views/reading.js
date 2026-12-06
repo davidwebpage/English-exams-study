@@ -97,26 +97,69 @@ export function renderPick() {
   bAll.addEventListener('click', () => { mode = 'all'; store.setSetting('pickMode', 'all'); apply(); });
   [...seg.children].forEach((b) => b.classList.toggle('active', b.dataset.m === mode));
 
-  // ---- 全部篇目列表 + 生词比例滑块 ----
+  // ---- 全部篇目列表 + 生词比例区间（双把手滑块） ----
   function buildAll() {
     const list = el('div', 'picklist');
     holder.append(list);
 
+    const st = store.settings();
+    let lo = Math.round((st.ratioMin != null ? st.ratioMin : 0.05) * 100);
+    let hi = Math.round((st.ratioMax != null ? st.ratioMax : 1) * 100);
+    if (hi < lo) hi = lo;
+
     const rangeRow = el('div', 'lista');
-    const slider = el('input');
-    slider.type = 'range'; slider.min = 5; slider.max = 80; slider.step = 1;
-    slider.value = Math.round(store.settings().ratio * 100);
-    const ratioLabel = el('span', 'muted', `生词比例 ≤ ${slider.value}%`);
-    slider.addEventListener('input', () => {
-      store.setSetting('ratio', Number(slider.value) / 100);
-      ratioLabel.textContent = `生词比例 ≤ ${slider.value}%`;
+    const wrap = el('div', 'drange');
+    const track = el('div', 'dr-track');
+    const fill = el('div', 'dr-fill');
+    track.append(fill);
+
+    const iLo = el('input', 'dr-lo');
+    iLo.type = 'range'; iLo.min = '0'; iLo.max = '100'; iLo.step = '1';
+    iLo.value = String(lo);
+    iLo.setAttribute('aria-label', '生词比例下限');
+    const iHi = el('input', 'dr-hi');
+    iHi.type = 'range'; iHi.min = '0'; iHi.max = '100'; iHi.step = '1';
+    iHi.value = String(hi);
+    iHi.setAttribute('aria-label', '生词比例上限');
+    wrap.append(track, iLo, iHi);
+
+    const ratioLabel = el('span', 'muted', '');
+
+    function paint() {
+      fill.style.left = lo + '%';
+      fill.style.width = Math.max(0, hi - lo) + '%';
+      ratioLabel.textContent = `生词比例 ${lo}%–${hi}%`;
+    }
+    // setSetting 会落盘 + 触发同步（有 1.5s 防抖），拖动时不需要额外节流
+    function commit() {
+      store.setSetting('ratioMin', lo / 100);
+      store.setSetting('ratioMax', hi / 100);
+      store.setSetting('ratio', hi / 100);        // 兼容只认识 ratio 的旧代码
       renderAll();
+    }
+    iLo.addEventListener('input', () => {
+      lo = Math.min(Number(iLo.value), hi - 1);
+      if (lo < 0) lo = 0;
+      iLo.value = String(lo);
+      paint(); commit();
     });
+    iHi.addEventListener('input', () => {
+      hi = Math.max(Number(iHi.value), lo + 1);
+      if (hi > 100) hi = 100;
+      iHi.value = String(hi);
+      paint(); commit();
+    });
+
     const rateCtl = el('div', 'rate-ctl');
-    rateCtl.append(slider, ratioLabel);
+    rateCtl.append(wrap, ratioLabel);
     rangeRow.append(rateCtl);
     holder.insertBefore(rangeRow, list);
+    paint();
 
+    // 生词比例 = 未掌握的「实词」/ 全文词数。
+    // 虚词（the/of/to/that 等 isBasic）仍计入分母，但不计入生词——
+    // 它们本来就不是需要背的词，之前把它们算成生词会让所有文章都挤在 90% 上下，
+    // 滑块形同虚设。
     function ratioOf(article) {
       const ann = annotateArticle(article)._annotated;
       let total = 0, unmastered = 0;
@@ -124,19 +167,25 @@ export function renderPick() {
         par.tokens.forEach((t) => {
           if (t.type !== 'word') return;
           total++;
-          if (t.id && store.isLearnable(t.id) && !store.isMastered(t.id)) unmastered++;
+          if (t.id && !t.isBasic && store.isLearnable(t.id) && !store.isMastered(t.id)) unmastered++;
         });
       });
       return total ? unmastered / total : 0;
     }
 
     function renderAll() {
-      const limit = Number(slider.value) / 100;
-      let items = store.articles.filter((a) => ratioOf(a) <= limit);
+      const min = lo / 100, max = hi / 100;
+      let items = store.articles.filter((a) => {
+        const r = ratioOf(a);
+        return r >= min && r <= max;
+      });
       let fallback = false;
       if (!items.length) {
         fallback = true;
-        items = store.articles.slice().sort((a, b) => ratioOf(a) - ratioOf(b)).slice(0, 2);
+        const mid = (min + max) / 2;
+        items = store.articles.slice()
+          .sort((a, b) => Math.abs(ratioOf(a) - mid) - Math.abs(ratioOf(b) - mid))
+          .slice(0, 2);
       }
       list.innerHTML = '';
       if (!items.length) {
@@ -144,7 +193,7 @@ export function renderPick() {
         return;
       }
       if (fallback) {
-        list.append(el('div', 'snapshot-note', `所有文章的生词比例都高于 ${slider.value}%，以下为最接近的一批，可继续上调比例`));
+        list.append(el('div', 'snapshot-note', `没有生词比例落在 ${lo}%–${hi}% 的文章，以下是最接近的两篇，可拖动滑块扩大区间`));
       }
       items.forEach((a) => {
         annotateArticle(a);

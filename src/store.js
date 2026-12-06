@@ -20,7 +20,7 @@ function blankState() {
   return {
     statuses: {},          // wordId -> 'new'|'learning'|'mastered'
     history: [],           // {articleId,title,readAt,snapshot:{id:status},counts}
-    settings: { ratio: 0.5, sitRate: 0.9 },
+    settings: { ratio: 0.5, sitRate: 0.9, ratioMin: 0.05, ratioMax: 1 },
     slashedByDay: {},      // 旧字段(早期逻辑有 bug, 一直记不上), 保留兼容
     slashLog: {},          // wordId -> 'YYYY-MM-DD' 斩词日期, 日历/统计的唯一数据源
     slashArt: {},          // wordId -> articleId 这个词是在哪篇里斩的(决定横线在哪篇出现)

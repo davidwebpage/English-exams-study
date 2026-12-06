@@ -15,6 +15,7 @@
 //   4. 同步状态对外暴露（syncStatus），界面能显示，不再静默失败。
 
 import { auth } from './auth.js';
+import { mergeStates, stateSig } from './merge.js';
 
 const PULL_TIMEOUT = 12000;
 const PUSH_TIMEOUT = 12000;
@@ -98,10 +99,20 @@ export async function initSync(store) {
   let canPush = false;
 
   if (pull === 'ok') {
-    // 云端有数据 → 以云端为准，覆盖本机
-    store.hydrate(remote);
+    // 云端有数据 → **并集合并**，不是覆盖。两台设备各斩一批词时，两边都要保住。
+    // merge.js 里按字段定规则：词状态按最后动作日期、斩词日期取较早、历史去重求并。
+    const merged = mergeStates(store.state(), remote);
+    store.hydrate(merged);
     canPush = true;
-    setStatus('ok', '已载入云端进度');
+
+    // 并集比云端更全（本机有云端没有的词/记录）→ 回传一次，让云端也变成并集。
+    // 服务端 PUT 也会再 merge 一遍，所以即使两台设备同时回传也不会互相吞掉。
+    if (stateSig(merged) !== stateSig(remote)) {
+      const ok = await push(endpoint, headers, store);
+      setStatus(ok ? 'ok' : 'fail', ok ? '已合并云端与本机进度' : status.message);
+    } else {
+      setStatus('ok', '已载入云端进度');
+    }
   } else if (pull === 'empty') {
     // 确认云端为空（这个账号第一次同步）→ 把本机进度推上去。
     // 否则用户不做任何操作的话，本地永远不会上传，另一台设备拉到的永远是空。

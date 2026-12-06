@@ -24,6 +24,7 @@ function blankState() {
     slashedByDay: {},      // 旧字段(早期逻辑有 bug, 一直记不上), 保留兼容
     slashLog: {},          // wordId -> 'YYYY-MM-DD' 斩词日期, 日历/统计的唯一数据源
     slashArt: {},          // wordId -> articleId 这个词是在哪篇里斩的(决定横线在哪篇出现)
+    cleared: {},           // wordId -> 'YYYY-MM-DD' 「恢复未学」的日期, 多设备并集时用它压过对方的斩词记录
     learnedArticles: {},  // articleId -> true (该篇已标记学习完成)
     seeded: true,          // 2026-10-26 起不再自动灌百词斩种子, 置 true 表示这步已跳过
     purgedCommon: true,
@@ -218,6 +219,7 @@ export const store = {
   setStatus(id, st, art) {
     const prev = state.statuses[id] || 'new';
     state.statuses[id] = st;
+    if (!state.cleared) state.cleared = {};
     // 斩词日期/出自哪篇文章都按词记录: 撤销(加回未学)时一并删掉, 统计不会虚高
     if (st === 'mastered' && prev !== 'mastered') {
       state.slashLog[id] = today();
@@ -226,6 +228,13 @@ export const store = {
     } else if (st !== 'mastered' && prev === 'mastered') {
       delete state.slashLog[id];
       delete state.slashArt[id];
+    }
+    // 「恢复未学」要留个日期戳。多设备并集时，对方的斩词记录只有早于这个日期才被忽略，
+    // 否则你在 A 设备撤销的词会被 B 设备上的旧记录合并回来。
+    if (st === 'new') {
+      if (prev !== 'new') state.cleared[id] = today();
+    } else {
+      delete state.cleared[id];
     }
     save(); emit();
   },

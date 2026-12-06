@@ -32,6 +32,9 @@ const CORS = {
   'access-control-max-age': '86400',
 };
 
+// 进度合并（多设备并集），与浏览器共用同一份实现，保证两边算法一致。
+import { mergeStates } from '../../src/merge.js';
+
 const SESSION_TTL = 60 * 60 * 24 * 30;
 
 function send(data, status = 200) {
@@ -226,8 +229,23 @@ export async function handleApi(request, env) {
       let body;
       try { body = await request.json(); }
       catch (e) { return send({ error: 'invalid json' }, 400); }
-      await env.STATE.put(`state:${user}`, JSON.stringify(body));
-      return send({ ok: true });
+
+      // 关键：不是覆盖，是**和云端已有数据求并集**。
+      // 两台设备各斩一批词时，谁后上传都不会吞掉对方。合并规则见 src/merge.js。
+      const key = `state:${user}`;
+      const prevRaw = await env.STATE.get(key);
+      let prev = {};
+      if (prevRaw) {
+        try { prev = JSON.parse(prevRaw); } catch (e) { prev = {}; }
+      }
+      const merged = mergeStates(body, prev);   // 本机（新）优先取 settings，其余按规则并集
+      await env.STATE.put(key, JSON.stringify(merged));
+      return send({
+        ok: true,
+        merged: true,
+        statuses: Object.keys(merged.statuses || {}).length,
+        slashes: Object.keys(merged.slashLog || {}).length,
+      });
     }
 
     if (path === '/' && method === 'GET') {

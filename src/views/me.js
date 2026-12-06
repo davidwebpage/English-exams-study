@@ -117,7 +117,10 @@ function profileCard() {
     syncLine = `<div class="msync ok">☁ 云端已同步${ss.at ? ` · ${hm(ss.at)}` : ''}</div>`;
   } else if (ss.state === 'pulling') {
     syncLine = `<div class="msync">正在读取云端进度…</div>`;
-  } else if (ss.state === 'auth' || ss.state === 'fail') {
+  } else if (ss.state === 'auth') {
+    // 会话过期：刷新没用（token 还是旧的），必须重新走一次登录换新 token
+    syncLine = `<div class="msync bad">⚠ ${esc(ss.message)}<button class="msync-retry" id="m-sync-relogin">重新登录</button></div>`;
+  } else if (ss.state === 'fail') {
     syncLine = `<div class="msync bad">⚠ ${esc(ss.message)}<button class="msync-retry" id="m-sync-retry">重试</button></div>`;
   }
   panel.innerHTML = `
@@ -132,6 +135,12 @@ function profileCard() {
     </div>`;
   const retry = panel.querySelector('#m-sync-retry');
   if (retry) retry.addEventListener('click', () => location.reload());
+  const relogin = panel.querySelector('#m-sync-relogin');
+  if (relogin) relogin.addEventListener('click', async () => {
+    // 本地进度不会被清：它存在 cet.study.v1:<用户名> 里，登录后原样读回，再与云端并集。
+    await auth.logout();
+    location.reload();
+  });
   return panel;
 }
 

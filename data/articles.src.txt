@@ -1040,3 +1040,234 @@ No one can say exactly what the decade will bring, and the wise are busy prepari
 第三个问题关乎信任。商业、媒体和公共生活都依赖这样一种信念：普通人能够查清谁的说法是真的。能够凭空制造假画面与假声音的新工具，会让这份信念更难维持；而寻找可靠来源，将成为一项核心技能，而不是一种奢侈。处理得好的国家不会去封禁每一种新工具；它们会教公民善加追问，并像认真对待道路一样，认真地把公共资金花在事实核实上。
 
 没有人能准确说出未来十年会带来什么，而明智的人与其许愿，不如忙于准备。指引其实简单而古老：保持基础稳固，为变化而教育，保护弱者，尊重照护的工作，并守护真相。未来不是我们收到的一份礼物；它是一栋我们边住边建的建筑。最终做得好的人，未必是猜中它形态的人，而是那些让地基保持诚实、把门保持敞开的人。
+
+====
+title: The Cost of the Commute
+topic: 通勤与城市生活
+core: commute, suburb, transport, schedule, resident, municipal, remote, asset, decline, household
+
+Every weekday morning, millions of people leave the suburb where they live and travel toward the centre of a city where they work. The journey may take an hour, or two, and it is repeated in the evening in the opposite direction. On paper the arrangement is a simple trade: a longer journey buys a larger house, a quieter street, a better school for the children. The mathematics looks reasonable until the hidden costs are added.
+
+The first cost is time, and time is the one asset that cannot be purchased back. Two hours a day, multiplied across a career, becomes a substantial part of a life. The second is health. Sitting on a bus or in a car for long periods is associated with stress, poor sleep and a decline in physical activity, and the effect is not limited to the individual: it appears in the medical records of an entire region.
+
+Employers often treat the commute as a private matter. A company that offers a remote session once a week may present it as a benefit, yet the arrangement costs little and changes the schedule of the whole household. Some municipal governments have begun to experiment with a different approach, placing offices and services closer to where residents actually live, so that the daily journey becomes short enough to walk.
+
+None of this removes the trade entirely. Housing near the centre remains expensive, and a family with a modest income will still choose distance over rent. But the calculation changes once the commute is counted as a cost rather than as an inconvenience. A policy that ignores it, that builds more roads and calls the problem solved, is simply transferring the price to the people who travel.
+
+==译文==
+每个工作日的早晨，数以百万计的人离开他们居住的郊区，前往他们工作的城市中心。这段路程可能要花一个小时，甚至两个小时，傍晚再沿相反方向重复一遍。纸面上看，这是一笔简单的交易：更长的路程换来更大的房子、更安静的街道、孩子更好的学校。这笔账看上去合理，直到把隐藏的成本加进去。
+
+第一项成本是时间，而时间是一种买不回来的资产。每天两小时，乘上一整个职业生涯，就占去了生命中相当大的一部分。第二项是健康。长时间坐在公交车上或汽车里，与压力、睡眠不佳以及体力活动减少相关，而且这种影响并不限于个人：它会出现在整个地区的医疗记录里。
+
+雇主往往把通勤当作私事。一家公司每周提供一次远程办公，可能会把它说成一项福利，可这种安排花费很少，却改变了整个家庭的作息。一些市政府已经开始尝试另一种思路，把办公场所和服务设施放到居民真正居住的地方附近，让每日的通勤短到可以步行。
+
+这些都无法完全取消那笔交易。市中心的住房依然昂贵，收入有限的家庭仍然会选择距离而不是房租。但一旦把通勤算作成本而不只是不便，这笔账就变了。那些无视它的政策，那些多修几条路就宣称问题解决了的做法，不过是在把代价转嫁给每天要出行的人。
+
+====
+title: The Price of Cheap
+topic: 消费与浪费
+core: commodity, purchase, consume, recycle, durable, dispose, extraction, external, income, household
+
+Cheap goods have changed the shape of the household. A shirt that costs less than an hour of wages, a tool that is used once and then left in a drawer, a toy that breaks before the holiday is over: these purchases are so common that nobody questions them. The advantage is obvious. A family with a limited income can buy more, and the ability to buy more is not a small benefit.
+
+The difficulty is what happens after the purchase. A cheap item is often designed to be replaced rather than repaired. When it fails, the cost of a repair comes close to the price of a new one, so the sensible decision is to discard it. Multiply that decision across a society and the result is a steady flow of material that has to be collected, transported and buried. The waste is not a side effect of the system; it is built into the design.
+
+There is also the question of who pays. The price on the label covers the cost of production and transport, but it rarely covers the cost of disposal or the damage caused by extraction. Those costs are moved somewhere else, to a distant region, to a later generation, to a public budget that must finance the cleanup. Economists call this an external cost, and the phrase is accurate: the expense exists, it simply is not on the bill.
+
+Some consumers have begun to respond. They buy less, they choose goods that last, they look for a second-hand market rather than a new one. These choices are genuine, but they depend on income, time and information, and not every household has all three. A policy that asks people to consume less while making the durable option expensive has the logic backwards. The question is not whether cheap goods should exist, but whether the price should tell the truth.
+
+==译文==
+廉价商品改变了家庭的样子。一件衬衫的价格还不到一小时的工资，一件只用过一次就扔进抽屉的工具，一个假期还没过完就坏掉的玩具：这类购买太常见了，以至于没有人去质疑。好处显而易见。收入有限的家庭能买更多，而"能买更多"并不是一项小小的好处。
+
+困难在于买完之后发生的事。廉价的东西往往被设计成"被替换"而不是"被修理"。它一旦坏掉，修一次的价钱就接近买一个新的，于是最合理的决定就是扔掉。把这一决定乘以整个社会，结果就是源源不断的、必须被收集、运输和填埋的物质。浪费不是这套系统的副作用，它被写进了设计里。
+
+还有谁付钱的问题。标签上的价格包含生产和运输的成本，却很少包含处理的成本，或开采所造成的破坏。这些成本被转移到了别处：一个遥远的地区、一个更晚的世代、一份必须为清理买单的公共预算。经济学家称之为外部成本，这个说法是准确的：这笔开销确实存在，只是没有出现在账单上。
+
+一些消费者已经开始回应。他们少买一些，选择耐用的东西，去二手市场而不是新货市场。这些选择是真诚的，但它们依赖于收入、时间和信息，而并非每个家庭都同时拥有这三样。一项要求人们少消费、却让耐用选项变得更贵的政策，逻辑是反的。问题不在于廉价商品该不该存在，而在于价格该不该说出真相。
+
+====
+title: The Value of a Neighbour
+topic: 社区与公共空间
+core: community, resident, volunteer, welfare, municipal, preserve, elderly, crisis, public, alone
+
+A neighbourhood is not a building; it is a habit. Two people who greet each other at the same bus stop every morning, a retired resident who watches the children cross the road, a shopkeeper who keeps a spare key for the family next door: these small arrangements are invisible in any official record, and they do work that no municipal office can do.
+
+The habit is fragile. When residents move frequently, the arrangements have no time to form. When a street becomes an investment rather than a home, the person who has lived there for twenty years may find that the neighbours who knew her have been replaced by tenants who stay for a year. Nothing dramatic occurs; the street simply becomes quieter, and the help that used to be available at short notice is no longer there.
+
+Volunteer groups often try to restore what has been lost. They organise a shared garden, a reading session for children, a service that visits an elderly resident once a week. Such efforts deserve support, but they cannot replace the ordinary exchange that grows without a schedule. A volunteer visits on Thursday; a neighbour is present every day. The difference matters when a crisis arrives.
+
+What a city can do is modest but real. It can keep a public space where people meet without spending money. It can preserve a local school, a library, a market, so that the same faces appear in the same places. It can resist the impulse to replace every low building with a tall one. None of these measures appear in a balance sheet as profit, yet a neighbourhood that has lost its habit is expensive in a different currency: it is a place where people live close together and remain alone.
+
+==译文==
+邻里不是一个建筑，而是一种习惯。每天早晨在同一个公交站互相打招呼的两个人，一位看着孩子们过马路的退休居民，一位替隔壁人家留着一把备用钥匙的店主：这些小小的安排在任何官方记录里都看不见，却在做市政府做不到的事。
+
+这种习惯是脆弱的。当居民频繁搬家，这些安排来不及形成。当一条街变成一项投资而不是一个家，在那里住了二十年的人可能会发现，认识她的邻居已经被只住一年的租客取代。没有发生什么戏剧性的事情；这条街只是变安静了，那些曾经随叫随到的帮忙不再有了。
+
+志愿团体常常试图恢复已经失去的东西。他们组织共享花园、儿童的阅读活动、每周探访一次独居老人的服务。这些努力值得支持，但它们无法替代那种不需要排班的日常往来。志愿者每周四来一次；邻居每天都在。当危机到来时，这个差别很要紧。
+
+一座城市能做的有限却真实。它可以保留一个不用花钱就能见面的公共空间。它可以保住本地的一所学校、一座图书馆、一个市场，让同样的面孔出现在同样的地方。它可以抵制把每一栋矮楼都换成高楼的冲动。这些措施在资产负债表上都不体现为利润，但一个失去了那种习惯的邻里，是用另一种货币计价的昂贵：人们住得很近，却彼此孤独。
+
+====
+title: How Words Are Kept
+topic: 语言与记忆
+core: language, vocabulary, memory, recall, learning, context, retrieve, practice, familiar, method
+
+A vocabulary is not a list. When someone says that a student knows ten thousand words, the number describes a collection, but it does not describe the thing the student actually owns. What the student owns is a set of connections: a word is remembered because it is attached to a sentence, a scene, a mistake that was made once and then corrected.
+
+This is why recall works differently from recognition. A reader may pass over a difficult word and understand the paragraph perfectly, yet be unable to produce that word a week later. The meaning was present in the context, and the context carried the burden. Remove the context and the word is gone. The same person who reads fluently may hesitate when asked to explain what a word means.
+
+The method that follows from this is unglamorous. A word has to be met several times, in different surroundings, before it becomes available. One meeting in a textbook and one meeting in a novel are not the same event. The second meeting costs less effort and produces a stronger memory, because the brain has already built a path and is only widening it.
+
+Learners often look for a shortcut. They buy a list, they set a target, they mark the days on a calendar. Targets are useful, and a calendar can sustain a habit, but neither of them produces the connection that makes a word usable. The work that does is slower and less visible: reading something difficult, meeting a familiar word in an unfamiliar place, and noticing that it has changed.
+
+==译文==
+词汇不是一张清单。当有人说一个学生认识一万个单词时，这个数字描述的是一堆收藏品，却没有描述这个学生真正拥有的东西。他真正拥有的是一组连接：一个词之所以被记住，是因为它连着某个句子、某个场景、某次犯过又改正的错误。
+
+这就是为什么"回想"和"认得"是两回事。读者可能跳过了一个难词，却完全读懂了那一段，但一周之后他说不出这个词。词义当时在语境里，是语境承担了重量。把语境拿走，词就没了。同一个读得很顺的人，被要求解释某个词是什么意思时，可能会犹豫。
+
+由此得出的方法并不漂亮。一个词必须在不同的环境里遇到好几次，才会变得可以随时取用。在课本里遇到一次，和在小说里遇到一次，不是同一件事。第二次遇到花的力气更少，留下的记忆却更牢，因为大脑已经修好了一条路，如今只是把它拓宽。
+
+学习者常常想找捷径。他们买一份词表，定一个目标，在日历上划日子。目标有用，日历也能维持一个习惯，但这两样都不会产生那种让词变得可用的连接。真正管用的活儿更慢、更不显眼：读一点难的东西，在陌生的地方遇到一个熟悉的词，然后注意到它已经变了。
+
+====
+title: What Makes Work Decent
+topic: 就业与收入
+core: career, casual, income, employer, employee, welfare, productive, stress, security, dignity
+
+A job is not only a source of income. It is also a place where a person spends a third of the day, builds a skill, and discovers what others expect of him. When people describe a job as good or bad, they are usually describing these features rather than the wage, although the wage is what appears first in any discussion.
+
+The shift toward casual employment has changed the balance. A worker hired by the day, or by the task, may earn a reasonable hourly rate and still live with a level of uncertainty that a steady position would never produce. He cannot plan a purchase, cannot sign a lease with confidence, cannot assume that next month will resemble this one. The stress that follows is not a private weakness; it is a predictable response to an unpredictable schedule.
+
+Employers often argue that flexible arrangements are necessary for a competitive industry, and in some sectors the argument is sound. A restaurant cannot predict demand a month ahead, and a seasonal business cannot carry a full staff through the winter. The question is whether flexibility must be paid for entirely by the worker. A contract that transfers all the risk to the person with the least capacity to absorb it is not efficient; it is simply cheap.
+
+Some governments have tried to answer this with portable benefits, a system in which welfare and insurance follow the worker from job to job rather than staying attached to a single employer. The idea is promising and the details are difficult, but the principle is worth stating: security is not a luxury that only permanent employees deserve. A society that treats it as one will find that the cost of insecurity returns, later and larger, in the form of illness, debt and lost productivity.
+
+==译文==
+工作不只是收入的来源。它还是一个人度过一天三分之一时间的地方，是学一门手艺的地方，也是发现自己被别人期待什么的地方。当人们说一份工作好或不好时，他们描述的通常是这些特征，而不是工资，尽管工资在任何讨论里总是最先被提到。
+
+向非正规就业的转变改变了这个平衡。一个按天或按件被雇用的工人，可能拿到不错的时薪，却仍然生活在一种稳定岗位绝不会产生的不确定之中。他没法计划一次购买，没法有把握地签一份租约，没法假定下个月和这个月差不多。随之而来的压力不是私人的弱点，而是对不可预测的排班的可预测反应。
+
+雇主常常辩称，灵活的用工安排对竞争性行业是必需的，在某些行业这个理由站得住。一家餐厅无法预测一个月后的需求，一门季节性生意也无法养着满编制的人过冬。问题在于，灵活性的代价是否必须全部由工人承担。一份把全部风险转移给承受能力最弱的那一方的合同，谈不上有效率，它只是便宜。
+
+一些政府试图用可携带福利来回应，也就是让福利和保险跟着工人走，而不是绑在单一雇主身上。这个想法有前景，细节很难，但原则值得说明：保障不是只有正式员工才配享有的奢侈品。一个把它当成奢侈品的的社会，会发现不安全的代价会回来，来得更晚、更大，以疾病、债务和生产率损失的形式。
+====
+title: When Trust Runs Out
+topic: 制度与信任
+core: institution, judgment, census, erode, condemn, procedure, authority, complaint, plausible, binding
+
+An institution survives on a belief that nobody is obliged to state. A court is respected because people assume that its judgments are reasoned; a census is accepted because residents assume that the count is honest. Neither assumption is proved in the daily operation of the office. They are supplied by the public, and when the supply falls short the machinery does not stop at once. It continues, but its decisions stop binding anyone.
+
+The process of erosion is gradual and easy to miss. One ruling that appears to favour a powerful party, one figure that is quietly revised, one official who is transferred rather than dismissed: each of these can be explained, and each explanation is plausible. What accumulates is not a single scandal but a pattern, and a pattern is harder to answer because there is no one act to condemn.
+
+Officials who understand the danger often respond with procedure. They publish more documents, they add a review, they appoint a committee. These measures can help, but they address the record rather than the belief. A public that has concluded that the outcome was decided in advance will not be persuaded by a longer report, and the suspicion is self-confirming: a citizen who assumes that his complaint will be ignored does not bother to complain, and the absence of complaints is then cited as evidence that nothing is wrong.
+
+The remedy, where one exists, is uncomfortable for everyone involved. It requires that the people who hold authority be seen to lose occasionally, in public, for reasons that are stated. A system that never disappoints the powerful is not trustworthy, however efficient it looks. Trust is not a resource that can be demanded; it is extended, conditionally, and withdrawn without notice.
+
+==译文==
+一个机构靠一种没有人有义务说出口的信念活着。法院受到尊重，是因为人们假定它的判决是有理由的；人口普查被接受，是因为居民假定那个数字是诚实的。这两个假定都不是在机构的日常运转中被证明的。它们由公众提供，而一旦供给不足，机器不会立刻停下。它继续运转，只是它的决定不再对任何人有约束力。
+
+侵蚀的过程是渐进的，也很容易被忽略。一次看起来偏袒强者的裁决，一个被悄悄修正的数字，一位被调走而不是被免职的官员：这些每一件都能被解释，而每一种解释都说得通。累积起来的东西不是一桩丑闻，而是一种模式，而模式更难回应，因为找不到哪一件具体的事可以谴责。
+
+懂得这种危险的官员往往用程序来回应。他们公布更多文件，增设一道审核，任命一个委员会。这些措施可能有用，但它们针对的是记录，而不是信念。一个已经断定结果早就内定的公众，不会被一份更长的报告说服，而且这种怀疑会自我印证：一个认定投诉会被无视的公民不会费心去投诉，于是"没有投诉"又被拿来当作一切正常的证据。
+
+补救的办法，如果存在的话，对每个相关的人都不舒服。它要求掌权的人偶尔在公开场合、以说得出理由的方式输一次。一个从不让强者失望的系统，无论看起来多有效率，都不值得信任。信任不是一种可以索取来的资源；它是被有条件地给出的，也会在无人通知的情况下被收回。
+
+====
+title: Nearly True
+topic: 信息与判断
+core: claim, accurate, mislead, evidence, context, distort, deceive, credible, verify, dispute
+
+A claim can be accurate and still mislead. A sentence that reports a real figure, quoted without the period it belongs to, can produce an impression that is the opposite of the truth. Nothing in the sentence is false. The distortion is achieved by selection, and selection leaves no trace that a reader can inspect.
+
+This is why the familiar advice to check the facts is not enough. Verification answers a narrow question: did this happen? It does not answer the question a reader actually needs answered: is this the whole of what happened, and is it the part that matters? A photograph taken at the right moment can document an event and still misrepresent it, because the frame excludes everything outside the frame.
+
+The techniques are old and the tools are new. A rumour once travelled at the speed of a conversation and lost its force when it met someone who had been present. Now a claim can reach a million readers before any of them has spoken to a witness, and the correction, when it comes, travels through the same channels with less energy. A denial is less interesting than an accusation; this is not a flaw in human nature that can be repaired, it is a feature that has to be planned for.
+
+What helps is slower than what harms. A reader who pauses to ask who benefits from this framing, who checks whether the original source exists, who notices that an emotional sentence has arrived without a date, is doing work that no platform will do for him. Institutions can support that work by publishing their evidence rather than their conclusions, and by correcting errors in the same place and the same size as the original claim.
+
+None of this removes the problem. A society will always contain people willing to deceive and people willing to be deceived. What can be changed is the cost of the second position: how much effort it takes to verify, and how quickly a false claim is met with a specific, checkable answer. That cost is a design decision, not a matter of character.
+
+==译文==
+一个说法可以是准确的，却仍然是误导的。一句话报告了一个真实的数字，但被引用于不属于它的时间范围之外，就可能造成与事实相反的印象。这句话里没有一个字是假的。扭曲是通过挑选实现的，而挑选不留下读者可以检查的痕迹。
+
+这就是为什么"去核实事实"这句熟悉的建议不够用。核实回答的是一个狭窄的问题：这件事发生过吗？它并不回答读者真正需要被回答的问题：这是事情的全部吗，而且是被挑选出来的那部分吗？一张在恰当瞬间拍下的照片可以记录一个事件，却仍然歪曲它，因为取景框把框外的一切都排除了。
+
+手法是旧的，工具是新的。谣言从前以一次交谈的速度传播，一旦遇到在场的人就失去力量。如今一个说法可以在任何读者与目击者说上话之前抵达一百万人，而更正到来时，走的是同样的渠道，却带着更少的能量。否认不如指控有趣；这不是人性中可以修补的缺陷，而是一个必须提前设计的特征。
+
+有用的东西比有害的东西慢。一个停下来问"这种框定对谁有利"、去查原始来源是否存在、注意到一句煽情的话没有注明日期的读者，正在做任何平台都不会替他做的工作。机构可以通过公布证据而不是结论、通过与原始说法同样的位置和同样的篇幅来更正错误，来支持这项工作。
+
+这些都不能消除问题。一个社会里总会有愿意欺骗的人，和愿意被欺骗的人。可以改变的是第二种处境所付的代价：核实要花多少力气，以及一个虚假说法多快能得到一个具体、可核查的回应。这个代价是一个设计上的决定，不是品格问题。
+
+====
+title: Who Gets the Scarce Thing
+topic: 资源与分配
+core: scarcity, allocate, deprive, asset, bulk, converge, demand, ration, priority, dispute
+
+Scarcity is rarely a fact about the world. It is a relationship between what people want and what they are able to obtain at a given moment. A river contains a fixed volume of water, yet whether that volume is scarce depends on how many fields it must irrigate, how many factories draw from it, and what the people downstream have come to expect.
+
+Because scarcity is a relationship, allocation is never a technical exercise. Someone must decide who receives the limited supply, and every decision produces a loser who can describe his loss in concrete terms. A market allocates by price, which has the advantage of being impersonal and the disadvantage of being indifferent: the household that cannot pay is excluded without discussion, and its exclusion is not recorded anywhere.
+
+Rationing allocates by rule. It is often dismissed as inefficient, and it can be, yet it has one property that a price system lacks: the basis of the decision is published in advance. A citizen who is denied can examine the criterion and argue that it was applied wrongly. Under a price system there is nothing to argue with, which is precisely why the arrangement is stable and why it can feel unjust.
+
+The dispute that follows usually confuses two questions. One is how the limited supply should be divided. The other is whether the supply should be limited at all. A city that debates the first while ignoring the second will spend years refining a rule for dividing something it could have produced more of. The reverse error is equally common: a promise to expand supply is used to postpone every uncomfortable decision about who waits.
+
+A workable arrangement tends to combine the two. A guaranteed minimum, allocated by rule, so that nobody is deprived of the essential part. A market above that line, so that the bulk of the demand is met without a committee. And a public account of how the line was drawn, so that the next dispute begins from a shared record rather than from suspicion.
+
+==译文==
+稀缺很少是关于世界的一个事实。它是人们想要的东西与他们在某一时刻能够获得的东西之间的关系。一条河里的水量是固定的，但这水量是否稀缺，取决于它要灌溉多少田地、多少工厂从它取水，以及下游的人已经习惯了什么。
+
+因为稀缺是一种关系，分配就从来不是技术性的工作。总得有人决定谁得到有限的供给，而每一个决定都会产生一个失败者，他能用具体的说法描述自己的损失。市场按价格分配，好处是它不针对个人，坏处是它漠不关心：付不起钱的家庭被排除在外，无人讨论，这种排除也不被记录在任何地方。
+
+配给按规则分配。它常被斥为低效，也确实可能低效，但它有一个价格体系不具备的性质：决定的依据是事先公布的。一个被拒绝的公民可以查看标准，并主张它被错误地适用了。在价格体系下，没有什么可争辩的，这恰恰是这种安排稳定的原因，也是它让人觉得不公的原因。
+
+随之而来的争论通常把两个问题混在一起。一个有限的供给该如何分割。另一个是供给是否本来就该被限制。一座争论前者而忽略后者的城市，会花上好几年去完善一条分割某种本可以多生产一些的东西的规则。反向的错误同样常见：用一句扩大供给的承诺，把每一个关于"谁该等"的难受决定都往后推。
+
+可行的安排往往把两者结合起来。一条按规则分配的保底线，使没有人被剥夺必需的那一部分。保底线之上的市场，使大部分需求不必经过一个委员会就能得到满足。以及一份关于这条线是怎么划出来的公开说明，使下一次争论从一份共同的记录开始，而不是从猜疑开始。
+
+====
+title: Decline Without an Announcement
+topic: 城市与产业衰退
+core: decline, decay, adapt, endure, avert, degrade, gradual, abandon, resource, recover
+
+Decline arrives without an announcement. A factory that once employed half the town reduces its staff in stages, and each stage is described as a temporary adjustment. A high street loses one shop, then three, and the remaining owners explain the change by pointing at the rent. Nobody is lying. The process is simply composed of small decisions, each of which is reasonable on its own.
+
+The difficulty is that adaptation is also gradual, and it is slower than the decline it must answer. A worker who loses a position at forty-five can retrain, but the training takes two years and the new industry may not arrive in the same town. A municipal government can attract a new employer, but the negotiation takes a decade and the site requires a road that requires a budget that requires a vote. By the time the answer is ready, the question has changed.
+
+Some places recover, and the accounts of how they did it tend to share a feature. They did not wait for a single large rescue. They kept small things alive: a technical school that continued to teach, a market that continued to open, a rail link that was repaired rather than closed. These were not strategic in any grand sense, and no report would have described them as a plan, yet they preserved the capacity to respond when something larger appeared.
+
+The alternative is familiar. A town that abandons its institutions while waiting for a saviour finds that the saviour, when it arrives, needs exactly the things that were allowed to decay: a workforce that can be trained, a local authority that can process an application, a population that has not yet left. Decline is not reversed by a single decision. It is reversed, when it is reversed at all, by a long series of decisions that nobody thought were important at the time.
+
+==译文==
+衰退到来时不会宣布自己。一家曾经雇用半个镇的工厂分阶段裁员，每一个阶段都被称作临时调整。一条商业街先失去一家店，然后三家，剩下的店主用房租来解释这种变化。没有人在说谎。这个过程只是由许多小决定组成，而每一个单独看都说得过去。
+
+困难在于，适应也是渐进的，而且比它必须回应的衰退更慢。一个四十五岁失去岗位的工人可以去重新培训，但培训要两年，而新的产业未必会来到同一个镇。市政府可以招来一个新的雇主，但谈判要十年，而那块地需要一条路，这条路需要一笔预算，这笔预算需要一次投票。等到答案准备好时，问题已经变了。
+
+有些地方恢复了，关于它们如何做到的记述往往有一个共同点。它们没有等一次大规模救援。它们让小的东西活下来：一所继续上课的技术学校，一个继续开门的市场，一段被修好而不是被关闭的铁路。这些在任何宏大意义上都算不上战略，也没有哪份报告会把它们描述成一个计划，但它们保留了在更大的东西出现时作出反应的能力。
+
+另一条路是熟悉的。一个在等待救世主的同时放弃了自己机构的城镇会发现，救世主到来时需要的，恰恰是那些被允许衰败的东西：一支可以培训的劳动力，一个能处理申请的地方政府，一群还没有离开的人。衰退不是靠一个决定扭转的。它是在被扭转的时候，靠一长串当时没人觉得重要的决定扭转的。
+
+====
+title: What a Curriculum Leaves Out
+topic: 教育与选择
+core: curriculum, faculty, elite, educate, assess, merit, entitle, recruit, standard, inherit
+
+A curriculum is a list of what a society has decided that its children should know. The list is always shorter than the sum of what could be taught, so every inclusion is also an exclusion. The interesting question is not which subjects appear, but which ones were removed, and by whom, and on what evidence.
+
+The pressure toward measurable subjects is strong and not irrational. A school that cannot demonstrate results will lose students to one that can, and the simplest result to demonstrate is a score. Subjects that resist measurement, such as the ability to judge a source or to hold two incompatible ideas at once, are not absent because teachers doubt their value. They are absent because nobody has found a way to put them on a form.
+
+The consequence appears later than the decision. A student who has been assessed on recall for sixteen years arrives at a university expecting to be told what to learn, and the faculty, who expected otherwise, spends the first term teaching him to read without instructions. Some adapt quickly. Others conclude that they are not suited to the work, when the truth is that they were never asked to do it before.
+
+Selection adds a second layer. A system that recruits by test will produce a group of successful students who share the habit of performing well on tests, and it will be tempting to describe that group as meritorious. The description is not false, but it is incomplete: it measures what the test measured, and it inherits whatever the test left out.
+
+None of this argues for abolishing standards. It argues for stating them plainly. A school that says what it is trying to produce, and then checks whether it has, is more honest than one that publishes a rank and lets the public infer the rest. The curriculum will still leave things out. The difference is whether anyone can see what was dropped, and ask why.
+
+==译文==
+课程表是一份清单，列的是一个社会已经决定孩子该知道什么。这份清单总是比可能教的东西总和要短，所以每一次纳入同时也是一次排除。有意思的问题不是哪些科目出现在清单上，而是哪些被拿掉了，被谁拿掉的，依据是什么。
+
+向着可测量科目的压力很强，也并非不合理。一所无法展示成绩的学校会把学生输给能展示的那所，而最容易展示的成绩就是一个分数。那些抗拒测量的科目——比如判断一个信息来源的能力，或者同时持守两个互不相容的想法的能力——之所以缺席，不是因为教师怀疑它们的价值，而是因为没有人找到把它们放进一张表格的办法。
+
+后果出现得比决定晚。一个被考查了十六年记忆的学生进了大学，期待有人告诉他该学什么，而原本期待别的情况的教师们，要用第一个学期教他在没有指令的情况下读书。有些人适应得很快。另一些人得出"自己不适合这项工作的"结论，而事实是从来没有人要求他做过这件事。
+
+选拔又加上了一层。一个按考试招人的系统会产出这样一群成功的学生：他们共享一种在考试中表现良好的习惯，而把这一群人称作"优秀"会很有诱惑力。这个说法不算错，但它不完整：它衡量的是考试所衡量的东西，并且继承了考试遗漏掉的一切。
+
+以上都不是在主张废除标准。它主张的是把标准说清楚。一所学校如果说明自己想培养出什么，然后检验自己有没有做到，就比一所公布排名、让公众去推断其余的学校更诚实。课程表仍然会漏掉一些东西。区别在于，有没有人能看到漏掉的是什么，并且问一句为什么。

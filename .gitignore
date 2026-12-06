@@ -14,7 +14,7 @@ Screenshot_*.jpg
 # 可再由脚本生成的中间文件
 data/pdf-cet4.json
 data/pdf-cet6.json
-data/*.before-*.json
+data/*.before-*
 
 # Python 缓存
 __pycache__/
